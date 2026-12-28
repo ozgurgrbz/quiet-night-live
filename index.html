@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Night Live: live music for quiet evenings</title>
+<meta name="description" content="We connect Chicago-area cafés, bakeries and restaurants with local musicians.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f0;--ink:#132a2e;--soft:#4a6064;--line:#b9c6c6;--lamp:#e8a93a;--on-lamp:#1d1503;--field:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2226;--ink:#eef1ec;--soft:#a9bdbd;--line:#31494e;--field:#162e33}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Karla,Arial,sans-serif}
+main,header,footer{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:1.5rem;font:600 1.4rem "Cormorant Garamond",Georgia,serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 1rem}
+h1{font-size:clamp(2.8rem,9vw,5.2rem);max-width:12ch}
+h2{font-size:2.2rem}
+h3{font-size:1.5rem;margin-bottom:.25rem}
+p{max-width:60ch;margin:0 0 1rem}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:2px solid var(--ink);border-radius:2rem;color:var(--ink);background:none;font:700 1rem Karla,Arial,sans-serif;text-decoration:none;cursor:pointer;margin:.5rem .5rem 0 0}
+.btn.main{background:var(--lamp);border-color:var(--lamp);color:var(--on-lamp)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.day{margin-top:2.5rem}
+.bar{display:flex;height:3.5rem;border:1px solid var(--line)}
+.bar span{flex:7}
+.bar .glow{flex:4;background:var(--lamp);color:var(--on-lamp);display:grid;place-items:center;font:600 1.25rem "Cormorant Garamond",Georgia,serif;box-shadow:0 0 2.5rem -.3rem var(--lamp)}
+.bar .after{flex:2}
+.hours{display:flex;justify-content:space-between;color:var(--soft);font-size:.9rem}
+ol{padding-left:1.2rem}li{margin-bottom:.6rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+label{display:block;margin-bottom:1rem;font-weight:700}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>Quiet Night Live</header>
+<main>
+<section>
+  <h1>Give your slow hours a soundtrack.</h1>
+  <p>We match cafés, bakeries and restaurants around Chicago with local musicians, then arrange the evening with you.</p>
+  <a class="btn main" href="#contact" data-role="business">Book music</a>
+  <a class="btn" href="#contact" data-role="performer">Join as a performer</a>
+  <div class="day" role="img" aria-label="Example business day with live music in the quiet window from 3 to 7 pm">
+    <div class="bar"><span></span><span class="glow">Live music</span><span class="after"></span></div>
+    <div class="hours"><span>8 am</span><span>3 pm</span><span>7 pm</span><span>9 pm</span></div>
+  </div>
+  <p><small>An example day. You choose the hours.</small></p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li>Tell us your date, space and budget.</li>
+    <li>We suggest a performer.</li>
+    <li>You confirm the price and terms in writing, and we help you announce the evening.</li>
+  </ol>
+</section>
+
+<section class="two">
+  <div><h3>For businesses</h3><p>Try one evening. See how many guests come and what you sell before booking another. Our fee is agreed up front.</p></div>
+  <div><h3>For performers</h3><p>Solo and small acts are welcome. Send a short video, your price and your free evenings. You’ll know our fee before you accept a gig.</p></div>
+</section>
+
+<section id="contact">
+  <h2>Tell us about you</h2>
+  <form id="form">
+    <label>I am
+      <select id="role"><option value="business">A business looking for music</option><option value="performer">A performer looking for gigs</option></select>
+    </label>
+    <label>Name or business name<input id="name" required></label>
+    <label>Details<textarea id="details" rows="5" required placeholder="Preferred dates, budget or price, and a video link if you perform"></textarea></label>
+    <button class="btn main" type="submit">Write the email</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>Quiet Night Live is a new project based in the Chicago area.</footer>
+<script>
+// Put your contact email between the quotes
+const EMAIL = "";
+
+document.querySelectorAll("[data-role]").forEach(a =>
+  a.addEventListener("click", () => document.getElementById("role").value = a.dataset.role));
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const status = document.getElementById("status");
+  if (!EMAIL) { status.textContent = "This form isn’t connected yet. Please check back soon."; return; }
+  const v = id => document.getElementById(id).value;
+  const subject = (v("role") === "business" ? "Music booking: " : "Performer: ") + v("name");
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(v("details"))}`;
+  status.textContent = "Your email app should open. Press send there to reach us.";
+});
+</script>
+</body>
+</html>
