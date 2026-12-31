@@ -2,7 +2,7 @@
 
 A one-page site for a booking idea: connecting cafés, bakeries and restaurants that have quiet hours with local musicians who want paid gigs.
 
-**Status:** early prototype. No bookings yet.
+**Live demo:** https://ozgurgrbz.github.io/quiet-night-live/
 
 ## Features
 
